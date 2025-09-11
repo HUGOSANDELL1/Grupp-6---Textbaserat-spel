@@ -35,7 +35,34 @@ public class TextAdventure {
     }
 
     private static void interactCommand(String input) {
-        //todo
+     if (target.isBlank()) {
+        System.out.println("usage: interact <object>");
+        return;
+    }
+   if (target.equals("switch")) {
+       if (!currentArea.equals("sewers")){
+           System.out.println("there is no switch here.");
+           return;
+       }
+       switchOn = !switchOn;
+       System.out.println("you flip the switch " + (switchOn ? "ON" : "OFF") + ",You hear stone grinding far away...");
+    } else if (target.equals("chest")) {
+       if (!currentArea.equals("cemetary")) {
+           System.out.println("there is no chest here.");
+           return;
+       } 
+       if (chestOpened)
+           System.out.println ("The chest is already open.");
+       } else  {
+            chestOpened = true;
+            swordOnGround = true; // svärdet blir plockbart i cemetery
+            System.out.println("You open the chest. Inside you find a sword!");
+       } 
+    } else { 
+       System.out.println("there is nothing called '" + target + "' to interact with.");
+        
+       }
+       
     }
 
     private static void pickupCommand(String input) {
